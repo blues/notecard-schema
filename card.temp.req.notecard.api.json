@@ -25,7 +25,7 @@
             "type": "boolean"
         },
         "sync": {
-            "description": "If set to `true`, the Notecard will immediately sync any pending `_temp.qo` Notes created with the `minutes` parameter (see above).",
+            "description": "If set to `true`, the Notecard will sync each time it adds a `_temp.qo` Note. Send it in the same request as `minutes` or `status` (see above).",
             "type": "boolean"
         },
         "req": {
@@ -84,8 +84,8 @@
         },
         {
             "title": "Sync Temperature Notes",
-            "description": "Immediately sync pending temperature notes.",
-            "json": "{\"cmd\": \"card.temp\", \"sync\": true}"
+            "description": "Log the temperature every 30 minutes and sync each temperature Note as it is added.",
+            "json": "{\"req\": \"card.temp\", \"minutes\": 30, \"sync\": true}"
         },
         {
             "title": "Reset All Arguments",
