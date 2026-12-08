@@ -11,11 +11,11 @@
     ],
     "properties": {
         "changes": {
-            "description": "The number of pending changes in the Notefile.",
+            "description": "The number of pending changes in the Notefile. Only returned when a `tracker` is provided and Notes are returned.",
             "type": "integer"
         },
         "notes": {
-            "description": "An object with a key for each Note (the Note ID in a DB Notefile or an internally-generated ID for `.qo` and `.qi` Notes) and value object with the `body` of each Note and the `time` the Note was added.",
+            "description": "An object with a key for each Note (the Note ID in a DB Notefile or an internally-generated ID for `.qo` and `.qi` Notes) and value object with the `body` and `payload` of each Note and the `time` the Note was added. Deleted Notes also include `\"deleted\":true`. Omitted when there are no Notes to return.",
             "type": "object",
             "additionalProperties": {
                 "type": "object",
@@ -24,15 +24,19 @@
                         "description": "The body content of the Note.",
                         "type": "object"
                     },
+                    "deleted": {
+                        "description": "`true` if the Note has been deleted.",
+                        "type": "boolean"
+                    },
+                    "payload": {
+                        "description": "The base64-encoded payload of the Note, if it has one.",
+                        "type": "string"
+                    },
                     "time": {
                         "description": "The time the Note was added (Unix timestamp).",
                         "type": "integer"
                     }
                 },
-                "required": [
-                    "body",
-                    "time"
-                ],
                 "unevaluatedProperties": false
             }
         },
@@ -51,7 +55,7 @@
         {
             "title": "No Changes Response",
             "description": "Response when no changes are available.",
-            "json": "{\"changes\": 0, \"total\": 10, \"notes\": {}}"
+            "json": "{\"total\": 10}"
         },
         {
             "title": "Single Change Response",
