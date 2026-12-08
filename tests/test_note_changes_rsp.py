@@ -172,27 +172,54 @@ def test_notes_invalid_type_boolean(schema):
         jsonschema.validate(instance=instance, schema=schema)
     assert "True is not of type 'object'" in str(excinfo.value)
 
-def test_note_entry_missing_body(schema):
-    """Tests invalid note entry missing required body field."""
+def test_note_entry_payload_only(schema):
+    """Tests valid note entry with a payload and no body."""
     instance = {
         "notes": {
-            "invalid-note": {"time": 1609459200}
+            "payload-note": {"payload": "SGVsbG8=", "time": 1609459200}
         }
     }
-    with pytest.raises(jsonschema.ValidationError) as excinfo:
-        jsonschema.validate(instance=instance, schema=schema)
-    assert "'body' is a required property" in str(excinfo.value)
+    jsonschema.validate(instance=instance, schema=schema)
 
-def test_note_entry_missing_time(schema):
-    """Tests invalid note entry missing required time field."""
+def test_note_entry_without_time(schema):
+    """Tests valid note entry without time, which is omitted when the Notecard has no valid time."""
     instance = {
         "notes": {
-            "invalid-note": {"body": {"test": "value"}}
+            "no-time-note": {"body": {"test": "value"}}
+        }
+    }
+    jsonschema.validate(instance=instance, schema=schema)
+
+def test_note_entry_deleted(schema):
+    """Tests valid deleted note entry."""
+    instance = {
+        "notes": {
+            "deleted-note": {"deleted": True, "time": 1609459200}
+        }
+    }
+    jsonschema.validate(instance=instance, schema=schema)
+
+def test_note_entry_deleted_invalid_type(schema):
+    """Tests invalid string type for note deleted flag."""
+    instance = {
+        "notes": {
+            "deleted-note": {"deleted": "yes", "time": 1609459200}
         }
     }
     with pytest.raises(jsonschema.ValidationError) as excinfo:
         jsonschema.validate(instance=instance, schema=schema)
-    assert "'time' is a required property" in str(excinfo.value)
+    assert "'yes' is not of type 'boolean'" in str(excinfo.value)
+
+def test_note_entry_payload_invalid_type(schema):
+    """Tests invalid integer type for note payload."""
+    instance = {
+        "notes": {
+            "payload-note": {"payload": 123, "time": 1609459200}
+        }
+    }
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance=instance, schema=schema)
+    assert "123 is not of type 'string'" in str(excinfo.value)
 
 def test_note_entry_body_invalid_type_string(schema):
     """Tests invalid string type for note body."""
