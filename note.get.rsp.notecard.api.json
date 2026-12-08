@@ -15,6 +15,14 @@
             "description": "The JSON body, if contained in the Note.",
             "type": "object"
         },
+        "deleted": {
+            "description": "`true` if the Note has been deleted. Only returned when the request sets `deleted` to `true`.",
+            "type": "boolean"
+        },
+        "note": {
+            "description": "The Note ID. Returned for DB Notefiles only.",
+            "type": "string"
+        },
         "payload": {
             "description": "The payload, if contained in the Note.",
             "type": "string"
@@ -30,6 +38,11 @@
             "title": "Note with Body and Time",
             "description": "Response showing note with JSON body and timestamp.",
             "json": "{\"body\": {\"api-key1\": \"api-val1\"}, \"time\": 1598909219}"
+        },
+        {
+            "title": "Note from DB Notefile",
+            "description": "Response when reading a Note from a DB Notefile, which includes the Note ID.",
+            "json": "{\"note\": \"measurements\", \"body\": {\"interval\": 60}, \"time\": 1598909219}"
         }
     ]
 }

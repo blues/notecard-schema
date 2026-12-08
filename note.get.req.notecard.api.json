@@ -31,12 +31,12 @@
             "type": "boolean"
         },
         "file": {
-            "description": "The Notefile name must end in `.qi` (for plaintext transport), `.qis` (for encrypted transport), `.db` or `.dbx` (for local-only DB Notefiles).",
+            "description": "The Notefile name must end in `.qi` (for plaintext transport), `.qis` (for encrypted transport), `.db`/`.dbs` (for DB Notefiles), or `.dbx` (for local-only DB Notefiles).",
             "type": "string",
             "default": "data.qi"
         },
         "note": {
-            "description": "If the Notefile has a `.db` or `.dbx` extension, specifies a unique Note ID. Not applicable to `.qi` Notefiles.",
+            "description": "If the Notefile has a `.db`, `.dbs`, or `.dbx` extension, specifies a unique Note ID. Not applicable to `.qi` Notefiles.",
             "type": "string"
         },
         "req": {
