@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/note.update.req.notecard.api.json",
     "title": "note.update Request Application Programming Interface (API) Schema",
-    "description": "Updates a Note in a **DB Notefile** by its ID, replacing the existing `body` and/or `payload`.",
+    "description": "Updates a Note in a **DB Notefile** by its ID, replacing the existing `body` and `payload`. If the Note doesn't exist, it's created.",
     "type": "object",
     "skus": [
         "CELL",
@@ -99,11 +99,6 @@
             "title": "Update with Body and Payload",
             "description": "Update a Note with both body and payload.",
             "json": "{\"req\": \"note.update\", \"file\": \"config.db\", \"note\": \"device-config\", \"body\": {\"enabled\": true}, \"payload\": \"YWRkaXRpb25hbERhdGE=\"}"
-        },
-        {
-            "title": "Update with Verification",
-            "description": "Update a Note in a templated Notefile with immediate flash write.",
-            "json": "{\"req\": \"note.update\", \"file\": \"template.db\", \"note\": \"user-setting\", \"body\": {\"theme\": \"dark\"}, \"verify\": true}"
         },
         {
             "title": "Update with Command",

@@ -4,6 +4,7 @@
     "title": "var.set Request Application Programming Interface (API) Schema",
     "description": "Adds or updates a Note in a **DB Notefile**, replacing the existing body with the specified key-value pair where text, value, or flag is the key. Provides a simpler interface to the [note.update](/api-reference/notecard-api/note-requests/latest/#note-update) API.",
     "type": "object",
+    "minApiVersion": "7.3.1",
     "skus": [
         "CELL",
         "CELL+WIFI",
@@ -14,15 +15,14 @@
     "properties": {
         "file": {
             "description": "The name of the DB Notefile that contains the Note to add or update. Default value is `vars.db`.",
-            "type": "string",
-            "minApiVersion": "7.3.1"
+            "type": "string"
         },
         "flag": {
             "description": "The boolean value to be stored in the DB Notefile.",
             "type": "boolean"
         },
         "name": {
-            "description": "The unique Note ID.",
+            "description": "The name of the variable, which the Notecard uses as the Note ID.",
             "type": "string"
         },
         "sync": {
@@ -149,7 +149,7 @@
         },
         {
             "title": "Set Numeric Variable",
-            "description": "Set a numeric variable named `\"temperature\"` to `23` in a specific DB Notefile.",
+            "description": "Set a numeric variable named `\"temperature\"` to `23.5` in a specific DB Notefile.",
             "json": "{\"req\": \"var.set\", \"name\": \"temperature\", \"value\": 23.5, \"file\": \"sensors.db\"}"
         },
         {

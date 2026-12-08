@@ -110,7 +110,7 @@
         "ntn-uplinking": { "const": "{ntn-uplinking}", "description": "NTN module (Starnote) is transmitting a packet to a satellite." },
         "odfu-aux-mode": { "const": "{odfu-aux-mode}", "description": "Current AUX mode is incompatible with Notecard Outboard Firmware Update." },
         "odfu-fail": { "const": "{odfu-fail}", "description": "Failed to use Notecard Outboard Firmware Update to update the host MCU." },
-        "odfu-init": { "const": "{odfu-init}", "description": "Notecard Outboard Firmware Update feature initializing." },
+        "odfu-init": { "const": "{odfu-init}", "description": "Notecard Outboard Firmware Update couldn't connect to or identify the host MCU's bootloader." },
         "product-noexist": { "const": "{product-noexist}", "description": "ProductUID does not exist on Notehub." },
         "receive-timeout": { "const": "{receive-timeout}", "description": "The most recent Notehub transaction timed out." },
         "registration-failure": { "const": "{registration-failure}", "description": "Cellular Notecard unable to register with network." },

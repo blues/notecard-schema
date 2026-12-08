@@ -15,7 +15,7 @@
             "type": "object"
         },
         "bytes": {
-            "description": "The number of bytes that will be transmitted to Notehub, per Note, before compression.",
+            "description": "The number of bytes that will be transmitted to Notehub, per Note, before compression. Returned when setting a template.",
             "type": "integer"
         },
         "delete": {
@@ -23,7 +23,7 @@
             "type": "boolean"
         },
         "format": {
-            "description": "If the `format` argument is provided, this represents the format applied to the template.",
+            "description": "The format applied to the template, such as `\"compact\"`. Omitted for templates that use the default format.",
             "type": "string",
             "minApiVersion": "6.2.3"
         },
@@ -36,7 +36,7 @@
             "type": "integer"
         },
         "template": {
-            "description": "`true` if an active template exists on the Notefile.",
+            "description": "If the `verify` argument is provided, `true` if an active template exists on the Notefile.",
             "type": "boolean",
             "minApiVersion": "3.2.1"
         }
@@ -50,13 +50,13 @@
         },
         {
             "title": "Template Verify Response",
-            "description": "Response when verifying existing template with all fields.",
-            "json": "{\"template\": true, \"body\": {\"temperature\": 14.1, \"humidity\": 11}, \"bytes\": 40}"
+            "description": "Response when verifying an existing template.",
+            "json": "{\"template\": true, \"body\": {\"temperature\": 14.1, \"humidity\": 11}}"
         },
         {
             "title": "Template with Format Response",
-            "description": "Response showing compact format template.",
-            "json": "{\"template\": true, \"format\": \"compact\", \"bytes\": 25}"
+            "description": "Response when setting a compact template.",
+            "json": "{\"format\": \"compact\", \"bytes\": 25}"
         }
     ]
 }

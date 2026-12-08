@@ -29,7 +29,7 @@
             "type": "string"
         },
         "max": {
-            "description": "Used along with `binary:true` and `offset`. Represents the number of bytes to retrieve from the binary payload segment. Notehub requests this byte range from the remote endpoint with an HTTP `Range` header (`Range: bytes=<offset>-<offset+max-1>`), so the endpoint must support range requests.",
+            "description": "Used along with `binary:true` and `offset`. Represents the number of bytes to retrieve from the binary payload segment. Notehub requests this byte range from the remote endpoint with an HTTP `Range` header (`Range: bytes=<offset>-<offset+max-1>`), so the endpoint must support range requests. If you omit `max` with `binary:true`, Notecard uses the largest size its binary buffer can hold (the `max` value returned by `card.binary`).",
             "type": "integer"
         },
         "name": {

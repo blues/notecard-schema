@@ -13,7 +13,7 @@
     ],
     "properties": {
         "file": {
-            "description": "The Notefile from which to delete a Note. Must be a Notefile with a `.db` or `.dbx` extension.",
+            "description": "The Notefile from which to delete a Note. Must be a Notefile with a `.db`, `.dbs`, or `.dbx` extension.",
             "type": "string"
         },
         "note": {
@@ -65,11 +65,6 @@
             "title": "Delete Note from DB Notefile",
             "description": "Delete a specific Note by ID from a database Notefile.",
             "json": "{\"req\": \"note.delete\", \"file\": \"my-settings.db\", \"note\": \"measurements\"}"
-        },
-        {
-            "title": "Delete Note with Verification",
-            "description": "Delete a Note and write to flash immediately for a templated Notefile.",
-            "json": "{\"req\": \"note.delete\", \"file\": \"config.db\", \"note\": \"display-settings\", \"verify\": true}"
         },
         {
             "title": "Delete Note with Command",
