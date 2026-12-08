@@ -67,6 +67,30 @@ def test_valid_empty_body(schema):
     instance = {"body": {}, "time": 1598909224}
     jsonschema.validate(instance=instance, schema=schema)
 
+def test_valid_note_id(schema):
+    """Tests valid response with note ID, as returned for DB Notefiles."""
+    instance = {"note": "measurements", "body": {"interval": 60}, "time": 1598909219}
+    jsonschema.validate(instance=instance, schema=schema)
+
+def test_note_invalid_type_integer(schema):
+    """Tests invalid integer type for note."""
+    instance = {"note": 123}
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance=instance, schema=schema)
+    assert "123 is not of type 'string'" in str(excinfo.value)
+
+def test_valid_deleted(schema):
+    """Tests valid response for a deleted Note."""
+    instance = {"note": "old-setting", "deleted": True, "body": {"a": 1}, "time": 1598909219}
+    jsonschema.validate(instance=instance, schema=schema)
+
+def test_deleted_invalid_type_string(schema):
+    """Tests invalid string type for deleted."""
+    instance = {"deleted": "true"}
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance=instance, schema=schema)
+    assert "'true' is not of type 'boolean'" in str(excinfo.value)
+
 def test_body_invalid_type_string(schema):
     """Tests invalid string type for body."""
     instance = {"body": "should be object"}
@@ -159,10 +183,8 @@ def test_invalid_common_additional_properties(schema):
         {"message": "retrieved"},
         {"error": "none"},
         {"result": "success"},
-        {"note": "test-id"},
         {"file": "data.qi"},
         {"delete": True},
-        {"deleted": False},
         {"decrypt": True}
     ]
     
@@ -199,7 +221,7 @@ def test_additional_properties_false(schema):
 def test_strict_validation(schema):
     """Tests that schema enforces strict validation."""
     properties_to_test = [
-        "file", "note", "delete", "deleted", "decrypt", "cmd", "req", 
+        "file", "delete", "decrypt", "cmd", "req",
         "status", "error", "message", "result", "data", "success"
     ]
     
