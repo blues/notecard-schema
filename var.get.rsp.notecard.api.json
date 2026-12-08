@@ -13,7 +13,7 @@
     ],
     "properties": {
         "flag": {
-            "description": "The boolean value stored in the DB Notefile.",
+            "description": "The boolean value stored in the DB Notefile. Omitted when the value is `false`.",
             "type": "boolean"
         },
         "text": {
@@ -21,7 +21,7 @@
             "type": "string"
         },
         "value": {
-            "description": "The numeric value stored in the DB Notefile.",
+            "description": "The numeric value stored in the DB Notefile. Omitted when the value is `0`.",
             "type": "number"
         }
     },

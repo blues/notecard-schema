@@ -18,7 +18,7 @@
             "type": "string"
         },
         "name": {
-            "description": "The unique Note ID.",
+            "description": "The name of the variable, which the Notecard uses as the Note ID.",
             "type": "string"
         },
         "req": {

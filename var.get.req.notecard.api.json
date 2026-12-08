@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/var.get.req.notecard.api.json",
     "title": "var.get Request Application Programming Interface (API) Schema",
-    "description": "Retrieves a Note from a **DB Notefile**. Provides a simpler interface to the [note.get](/api-reference/notecard-api/note-requests/latest/#note-get) API.",
+    "description": "Retrieves a Note from a **DB Notefile**. Provides a simpler interface to the [note.get](/api-reference/notecard-api/note-requests/latest/#note-get) API. If the variable doesn't exist, the Notecard returns an error containing `{note-noexist}`.",
     "type": "object",
     "minApiVersion": "7.3.1",
     "skus": [
@@ -18,7 +18,7 @@
             "type": "string"
         },
         "name": {
-            "description": "The unique Note ID.",
+            "description": "The name of the variable, which the Notecard uses as the Note ID.",
             "type": "string"
         },
         "req": {

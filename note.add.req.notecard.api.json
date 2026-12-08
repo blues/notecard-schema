@@ -81,7 +81,7 @@
             "minApiVersion": "8.2.1"
         },
         "note": {
-            "description": "If the Notefile has a `.db/.dbs/.dbx` extension, specifies a unique Note ID.\n\nIf `note` string is `\"?\"`, then a random unique Note ID is generated and returned as `{\"note\":\"xxx\"}`.\n\n_If this argument is provided for a `.qo` Notefile, an error is returned._",
+            "description": "A unique Note ID. Required when the Notefile has a `.db/.dbs/.dbx` extension.\n\nIf `note` string is `\"?\"`, then a random unique Note ID is generated and returned as `{\"note\":\"xxx\"}`.\n\n_If this argument is provided for a `.qo`/`.qos` Notefile, an error is returned._",
             "type": "string"
         },
         "payload": {
