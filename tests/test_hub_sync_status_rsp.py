@@ -489,6 +489,16 @@ def test_edge_case_combinations(schema):
     for case in edge_cases:
         jsonschema.validate(instance=case, schema=schema)
 
+def test_valid_due(schema):
+    """Tests valid due field."""
+    jsonschema.validate(instance={"status": "completed {sync-end}", "due": 3555}, schema=schema)
+
+def test_due_invalid_type(schema):
+    """Tests invalid type for due."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"status": "completed {sync-end}", "due": "3555"}, schema=schema)
+    assert "'3555' is not of type 'integer'" in str(excinfo.value)
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

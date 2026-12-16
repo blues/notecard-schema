@@ -2,12 +2,13 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/ntn.status.req.notecard.api.json",
     "title": "ntn.status Request Application Programming Interface (API) Schema",
-    "description": "Displays the current status of a Notecard's connection to a paired Starnote.",
+    "description": "Displays the current status of a Notecard's connection to a paired Starnote or, on Notecard for Skylo, of its integrated satellite modem.",
     "type": "object",
     "minApiVersion": "6.2.3",
     "skus": [
         "CELL",
         "CELL+WIFI",
+        "SKYLO",
         "WIFI"
     ],
     "properties": {
@@ -43,10 +44,16 @@
         }
     ],
     "unevaluatedProperties": false,
+    "annotations": [
+        {
+            "title": "note",
+            "description": "Notecard for Skylo supports this request as of v11.5.1. On earlier firmware versions, it returns an error."
+        }
+    ],
     "samples": [
         {
-            "title": "Get Starnote Connection Status",
-            "description": "Request current status of Notecard's connection to paired Starnote.",
+            "title": "Get Satellite Connection Status",
+            "description": "Request the current status of the paired Starnote or integrated satellite modem.",
             "json": "{\"req\": \"ntn.status\"}"
         }
     ],

@@ -261,6 +261,10 @@ def test_duration_invalid_type(schema):
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(instance={"mode": "continuous", "duration": "240"}, schema=schema)
 
+def test_live_mode(schema):
+    """Tests a response from a Notecard in live mode."""
+    jsonschema.validate(instance={"mode": "live", "outbound": 30, "inbound": 60}, schema=schema)
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

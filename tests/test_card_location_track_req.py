@@ -172,6 +172,17 @@ def test_invalid_additional_property(schema):
         jsonschema.validate(instance=instance, schema=schema)
     assert "Unevaluated properties are not allowed ('extra' was unexpected)" in str(excinfo.value)
 
+def test_valid_alert(schema):
+    """Tests valid alert field."""
+    jsonschema.validate(instance={"req": "card.location.track", "start": True, "alert": True}, schema=schema)
+    jsonschema.validate(instance={"req": "card.location.track", "start": True, "alert": False}, schema=schema)
+
+def test_alert_invalid_type(schema):
+    """Tests invalid type for alert."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"req": "card.location.track", "start": True, "alert": "true"}, schema=schema)
+    assert "'true' is not of type 'boolean'" in str(excinfo.value)
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

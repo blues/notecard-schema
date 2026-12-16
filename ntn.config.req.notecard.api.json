@@ -44,6 +44,12 @@
         }
     ],
     "unevaluatedProperties": false,
+    "annotations": [
+        {
+            "title": "note",
+            "description": "Notecard for Skylo supports this request as of v11.5.1. On earlier firmware versions, it returns an error."
+        }
+    ],
     "samples": [
         {
             "title": "Get Satellite Module Configuration",

@@ -78,11 +78,12 @@
             "minimum": -1
         },
         "mode": {
-            "description": "The Notecard's synchronization mode.\n\n**NOTE:** The Notecard must be in `periodic` or `continuous` mode to use the onboard GPS module.",
+            "description": "The Notecard's synchronization mode.\n\n**NOTE:** The Notecard must be in `periodic`, `continuous`, or `live` mode to use the onboard GPS module.",
             "type": "string",
             "enum": [
                 "periodic",
                 "continuous",
+                "live",
                 "minimum",
                 "off",
                 "dfu",
@@ -97,6 +98,17 @@
                 {
                     "const": "continuous",
                     "description": "Enables an always-on network connection, for high power devices. Outbound data still syncs periodically, unless specified in a Note or File request."
+                },
+                {
+                    "const": "live",
+                    "description": "The same as `continuous` mode, except that Notecard also syncs as soon as it detects an inbound Notefile change on Notehub. Anything documented for `continuous` mode also applies to `live` mode.\n\nImmediate inbound syncing is not supported when a Notecard is in NTN mode.",
+                    "skus": [
+                        "CELL",
+                        "CELL+WIFI",
+                        "SKYLO",
+                        "WIFI"
+                    ],
+                    "minApiVersion": "11.5.1"
                 },
                 {
                     "const": "minimum",
@@ -150,7 +162,8 @@
             "type": "string"
         },
         "sync": {
-            "description": "If in `continuous` mode, automatically and immediately sync each time an inbound Notefile change is detected on Notehub.\n\n**NOTE:** The `sync` argument is not supported when a Notecard is in NTN mode.",
+            "description": "If in `continuous` mode, automatically and immediately sync each time an inbound Notefile change is detected on Notehub.\n\nThis argument is deprecated as of v11.5.1. Use `live` mode instead, which returns an error if you also set `sync` to `true`. On earlier firmware versions, keep using `sync` with `continuous` mode.\n\n**NOTE:** The `sync` argument is not supported when a Notecard is in NTN mode.",
+            "deprecated": true,
             "skus": [
                 "CELL",
                 "CELL+WIFI",
@@ -275,6 +288,27 @@
         }
     ],
     "unevaluatedProperties": false,
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "mode": {
+                        "const": "live"
+                    }
+                },
+                "required": [
+                    "mode"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "sync": {
+                        "const": false
+                    }
+                }
+            }
+        }
+    ],
     "samples": [
         {
             "title": "Set ProductUID",
@@ -288,8 +322,13 @@
         },
         {
             "title": "Continuous Mode",
-            "description": "Configure continuous mode with session duration and automatic sync.",
-            "json": "{\"req\": \"hub.set\", \"mode\": \"continuous\", \"product\": \"com.your-company.your-name:your_product\", \"outbound\": 30, \"inbound\": 60, \"duration\": 240, \"sync\": true}"
+            "description": "Configure continuous mode with session duration.",
+            "json": "{\"req\": \"hub.set\", \"mode\": \"continuous\", \"product\": \"com.your-company.your-name:your_product\", \"outbound\": 30, \"inbound\": 60, \"duration\": 240}"
+        },
+        {
+            "title": "Live Mode",
+            "description": "Configure live mode, which syncs inbound changes immediately.",
+            "json": "{\"req\": \"hub.set\", \"mode\": \"live\", \"product\": \"com.your-company.your-name:your_product\", \"outbound\": 30, \"inbound\": 60, \"duration\": 240}"
         },
         {
             "title": "Voltage-Variable Sync",

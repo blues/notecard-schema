@@ -2,12 +2,13 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/ntn.status.rsp.notecard.api.json",
     "title": "ntn.status Response Application Programming Interface (API) Schema",
-    "description": "Response showing current status of Notecard's connection to paired Starnote.",
+    "description": "Response showing the current status of the paired Starnote or integrated satellite modem.",
     "type": "object",
     "minApiVersion": "6.2.3",
     "skus": [
         "CELL",
         "CELL+WIFI",
+        "SKYLO",
         "WIFI"
     ],
     "properties": {
@@ -16,7 +17,7 @@
             "type": "string"
         },
         "status": {
-            "description": "Details about a Notecard's connection to a paired Starnote, for example: `{\"status\":\"{ntn-idle}{ntn-unknown-location}\"}`. See [Notecard Error and Status Codes](https://dev.blues.io/support/notecard-error-and-status-codes/) for a full list of status codes and their meanings.",
+            "description": "Details about the connection to a paired Starnote or, on Notecard for Skylo, about its integrated satellite modem, for example: `{\"status\":\"{ntn-idle}{ntn-unknown-location}\"}`. See [Notecard Error and Status Codes](https://dev.blues.io/support/notecard-error-and-status-codes/) for a full list of status codes and their meanings.",
             "type": "string"
         }
     },

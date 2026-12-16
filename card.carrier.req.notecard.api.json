@@ -34,6 +34,11 @@
                 }
             ]
         },
+        "set": {
+            "description": "Set to `true`, along with `\"mode\":\"charging\"`, if your Notecarrier or custom board drives `AUX_CHARGING` `HIGH` while charging. By default, Notecard expects the pin to be pulled `LOW` while charging.\n\nA `\"mode\":\"charging\"` request without `set` restores the default.",
+            "type": "boolean",
+            "minApiVersion": "11.5.1"
+        },
         "req": {
             "description": "Request for the Notecard (expects response)",
             "const": "card.carrier"
@@ -71,6 +76,11 @@
             "title": "Enable Charging Mode",
             "description": "Set the `AUX_CHARGING` mode to charging.",
             "json": "{\"req\": \"card.carrier\", \"mode\": \"charging\"}"
+        },
+        {
+            "title": "Enable Active-High Charging Mode",
+            "description": "Set the `AUX_CHARGING` mode to charging, for a board that drives the pin `HIGH` while charging.",
+            "json": "{\"req\": \"card.carrier\", \"mode\": \"charging\", \"set\": true}"
         },
         {
             "title": "Reset All Arguments",

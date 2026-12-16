@@ -27,11 +27,11 @@
             "default": "last known longitude"
         },
         "max": {
-            "description": "Meters from a ringfence center. Used to enable ringfence location tracking. If `lat` and `lon` are omitted, the ringfence is centered on the Notecard's current location.",
+            "description": "Meters from a ringfence center. Used to enable ringfence location tracking. If `lat` and `lon` are omitted, the ringfence is centered on the Notecard's current location. Use a value larger than `15`, because Notecard only reports a crossing once a GPS fix is 15 meters past the boundary.",
             "type": "integer"
         },
         "minutes": {
-            "description": "When ringfence is enabled, the debounce period in minutes for transitions across the ringfence boundary. The Notecard reports a transition the first time a GPS fix lands on the opposite side of the boundary from the previous one, then ignores further transitions for this many minutes.",
+            "description": "When ringfence is enabled, the minimum number of minutes between the immediate syncs that ringfence crossings trigger. Notecard adds a Note to `_track.qo` for every crossing, but if another crossing triggered a sync within this many minutes, the new Note waits for the next scheduled sync. This limit has no effect if you set `\"sync\":true` in a `card.location.track` request, which syncs every tracking Note immediately.\n\nOn firmware versions before v11.5.1, this is a debounce period instead: after it reports a crossing, Notecard ignores further crossings for this many minutes.",
             "type": "integer",
             "default": 5
         },
