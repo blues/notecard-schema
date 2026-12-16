@@ -52,18 +52,14 @@ jobs:
             echo "::notice::Skipping deploy of ${DEPLOY_SHA}; master is now ${head_sha}."
           fi
 
-  build-and-deploy:
+  build:
     needs: resolve-commit
     if: needs.resolve-commit.outputs.current == 'true'
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: read
+      pages: read
 
     steps:
       - name: Checkout
@@ -99,6 +95,26 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  # Keep this separate from the build job. deploy-pages fails if it looks for the
+  # artifact before GitHub lists it, which can take most of a minute after the
+  # upload: https://github.com/actions/deploy-pages/issues/451. With its own job,
+  # a failed deploy can also be re-run without uploading a duplicate artifact,
+  # which deploy-pages rejects.
+  deploy:
+    needs: build
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Wait for the artifact to be listed
+        run: sleep 60
 
       - name: Deploy to GitHub Pages
         id: deployment
