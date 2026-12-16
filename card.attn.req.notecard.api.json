@@ -13,18 +13,17 @@
     ],
     "properties": {
         "files": {
-            "description": "A list of [Notefiles](https://dev.blues.io/api-reference/glossary/#notefile) to watch for file-based interrupts.",
+            "description": "A list of [Notefiles](https://dev.blues.io/api-reference/glossary/#notefile) to watch for file-based interrupts. Pass an empty array to watch all Notefiles.",
             "type": "array",
             "items": {
                 "type": "string",
                 "pattern": "^.+\\.(qo|qi|db|dbs)$"
-            },
-            "minItems": 1
+            }
         },
         "mode": {
             "description": "A comma-separated list of one or more of the following keywords. Some keywords are only supported on certain types of Notecards.",
             "type": "string",
-            "pattern": "^(?:-all|-env|-files|-location|-motion|-usb|arm|auxgpio|connected|disarm|env|files|location|motion|motionchange|rearm|signal|sleep|usb|watchdog|wireless)(?:,\\s*(?:-all|-env|-files|-location|-motion|-usb|arm|auxgpio|connected|disarm|env|files|location|motion|motionchange|rearm|signal|sleep|usb|watchdog|wireless))*\\s*$",
+            "pattern": "^(?:-all|-auxgpio|-connected|-env|-files|-location|-motion|-motionchange|-signal|-usb|-watchdog|-wireless|arm|auxgpio|connected|disarm|env|files|location|motion|motionchange|rearm|signal|sleep|usb|watchdog|wireless)(?:,\\s*(?:-all|-auxgpio|-connected|-env|-files|-location|-motion|-motionchange|-signal|-usb|-watchdog|-wireless|arm|auxgpio|connected|disarm|env|files|location|motion|motionchange|rearm|signal|sleep|usb|watchdog|wireless))*\\s*$",
             "sub-descriptions": [
                 {
                     "const": "",
@@ -188,7 +187,7 @@
                 },
                 {
                     "const": "wireless",
-                    "description": "Instruct the Notecard to fire the ATTN pin whenever the `card.wireless` [status](https://dev.blues.io/api-reference/notecard-api/card-requests/latest/#card-wireless) changes.",
+                    "description": "Instruct the Notecard to fire the ATTN pin whenever the `card.wireless` [status](https://dev.blues.io/api-reference/notecard-api/card-requests/latest/#card-wireless) changes. Disable with `-wireless`.",
                     "skus": [
                         "CELL",
                         "CELL+WIFI",
@@ -265,7 +264,7 @@
                 "properties": {
                     "mode": {
                         "type": "string",
-                        "pattern": "(^watchdog$|^watchdog,|,*\\s*watchdog\\s*,|,*\\s*watchdog$)"
+                        "pattern": "(?:^|,\\s*)(?:watchdog)\\s*(?:,|$)"
                     }
                 },
                 "required": [
@@ -287,7 +286,7 @@
                     "properties": {
                         "mode": {
                             "type": "string",
-                            "pattern": "(^sleep$|^sleep,|,*\\s*sleep\\s*,|,*\\s*sleep$)"
+                            "pattern": "(?:^|,\\s*)(?:sleep)\\s*(?:,|$)"
                         }
                     },
                     "required": [
@@ -305,10 +304,23 @@
                     ]
                 },
                 "else": {
-                    "not": {
+                    "if": {
+                        "properties": {
+                            "mode": {
+                                "type": "string",
+                                "pattern": "(?:^|,\\s*)(?:arm|rearm)\\s*(?:,|$)"
+                            }
+                        },
                         "required": [
-                            "seconds"
+                            "mode"
                         ]
+                    },
+                    "else": {
+                        "not": {
+                            "required": [
+                                "seconds"
+                            ]
+                        }
                     }
                 }
             }
@@ -318,7 +330,7 @@
                 "properties": {
                     "mode": {
                         "type": "string",
-                        "pattern": "(^files$|^files,|,*\\s*files\\s*,|,*\\s*files$)"
+                        "pattern": "(?:^|,\\s*)(?:files)\\s*(?:,|$)"
                     }
                 },
                 "required": [
@@ -349,6 +361,16 @@
             "title": "Files",
             "description": "Configure the Notecard to perform an interrupt on the `data.qi` and `my-settings.db` Notefiles.",
             "json": "{\"req\":\"card.attn\",\"mode\":\"arm,files\",\"files\":[\"data.qi\",\"my-settings.db\"]}"
+        },
+        {
+            "title": "Watch All Notefiles",
+            "description": "Arm ATTN to fire when any Notefile changes.",
+            "json": "{\"req\":\"card.attn\",\"mode\":\"arm,files\",\"files\":[]}"
+        },
+        {
+            "title": "Set a Timeout",
+            "description": "Arm ATTN to fire after 10 seconds.",
+            "json": "{\"req\":\"card.attn\",\"mode\":\"arm\",\"seconds\":10}"
         },
         {
             "title": "Location",

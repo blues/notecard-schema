@@ -82,10 +82,10 @@ def test_mode_sleep_invalid_missing_seconds(schema):
     assert "'seconds' is a required property" in str(excinfo.value)
 
 def test_mode_other_invalid_with_seconds(schema):
-    """Tests invalid request with mode other than watchdog/sleep having seconds."""
+    """Tests invalid request with seconds when mode isn't arm, rearm, sleep, or watchdog."""
     instance = {
         "req": "card.attn",
-        "mode": "arm",
+        "mode": "motion",
         "seconds": 30
     }
     with pytest.raises(jsonschema.ValidationError) as excinfo:
@@ -219,17 +219,43 @@ def test_files_field_invalid_item_pattern(schema):
             assert "does not match" in error_str
             assert excinfo.instance in filename
 
-def test_files_field_invalid_minitems(schema):
-    """Tests invalid files array with zero items (minItems is 1)."""
-    instance = {
-        "req": "card.attn",
-        "mode": "files",
-        "files": []
-    }
+def test_files_empty_array_watches_all(schema):
+    """Tests that an empty files array, which watches all Notefiles, is valid."""
+    jsonschema.validate(instance={"req": "card.attn", "mode": "arm,files", "files": []}, schema=schema)
+
+def test_files_invalid_empty_string(schema):
+    """Tests that an empty Notefile name is rejected, because it doesn't match any Notefile."""
     with pytest.raises(jsonschema.ValidationError) as excinfo:
-        jsonschema.validate(instance=instance, schema=schema)
-    # Adjust assertion to match the current jsonschema error message
-    assert "should be non-empty" in str(excinfo.value)
+        jsonschema.validate(instance={"req": "card.attn", "mode": "arm,files", "files": [""]}, schema=schema)
+    assert "does not match" in str(excinfo.value)
+
+@pytest.mark.parametrize("mode", ["arm", "rearm", "arm,motion", "arm, motion", "motion,arm", "rearm,connected"])
+def test_arm_timeout_valid(schema, mode):
+    """Tests that seconds sets a timeout when arming ATTN."""
+    jsonschema.validate(instance={"req": "card.attn", "mode": mode, "seconds": 10}, schema=schema)
+
+@pytest.mark.parametrize("mode", ["disarm", "-all", "-watchdog", "connected"])
+def test_seconds_invalid_when_not_arming(schema, mode):
+    """Tests that seconds is rejected when mode doesn't use it."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"req": "card.attn", "mode": mode, "seconds": 60}, schema=schema)
+    assert "should not be valid under" in str(excinfo.value)
+
+@pytest.mark.parametrize("keyword", [
+    "all", "auxgpio", "connected", "env", "files", "location", "motion",
+    "motionchange", "signal", "usb", "watchdog", "wireless",
+])
+def test_disable_keyword_valid(schema, keyword):
+    """Tests that each disable keyword is valid on its own and in a list, with no other arguments."""
+    jsonschema.validate(instance={"req": "card.attn", "mode": f"-{keyword}"}, schema=schema)
+    jsonschema.validate(instance={"req": "card.attn", "mode": f"disarm,-{keyword}"}, schema=schema)
+
+@pytest.mark.parametrize("keyword", ["-arm", "-sleep", "-bogus", "--files", "-"])
+def test_disable_keyword_invalid(schema, keyword):
+    """Tests that other keywords can't be disabled."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"req": "card.attn", "mode": keyword}, schema=schema)
+    assert "does not match" in str(excinfo.value)
 
 def test_on_field(schema):
     """Tests the 'on' field type validation."""
