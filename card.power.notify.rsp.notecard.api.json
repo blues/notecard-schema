@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/card.power.notify.rsp.notecard.api.json",
+    "title": "card.power.notify Response Application Programming Interface (API) Schema",
+    "description": "Response containing the current power notification settings and which monitored power sources Notecard has confirmed are on.",
+    "type": "object",
+    "minApiVersion": "11.5.1",
+    "skus": [
+        "CELL",
+        "CELL+WIFI",
+        "SKYLO",
+        "WIFI"
+    ],
+    "properties": {
+        "mode": {
+            "description": "A comma-separated list of the power sources that Notecard is monitoring, or `off` if there are none.",
+            "type": "string"
+        },
+        "seconds": {
+            "description": "How long a power source must stay on or off, in seconds, before Notecard adds a Note.",
+            "type": "integer"
+        },
+        "status": {
+            "description": "A comma-separated list of the monitored power sources that Notecard has confirmed are on. Omitted if there are none.\n\nThis is the last confirmed state, not an instantaneous reading. Notecard confirms a change only after it lasts for `seconds` and the previous state has lasted at least two minutes, so `status` can lag behind the actual power state. After Notecard restarts, `status` doesn't include a power source until Notecard confirms that it's on.",
+            "type": "string"
+        },
+        "sync": {
+            "description": "`true` if Notecard syncs immediately when a power source turns on or off.",
+            "type": "boolean"
+        }
+    },
+    "unevaluatedProperties": false,
+    "samples": [
+        {
+            "title": "USB Power On",
+            "description": "Response when Notecard is monitoring both power sources and only USB power is on.",
+            "json": "{\"mode\": \"usb,charging\", \"status\": \"usb\", \"seconds\": 60, \"sync\": true}"
+        },
+        {
+            "title": "Notifications Off",
+            "description": "Response when Notecard isn't monitoring any power sources.",
+            "json": "{\"mode\": \"off\", \"seconds\": 60}"
+        }
+    ]
+}

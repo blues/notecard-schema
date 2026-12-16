@@ -1,0 +1,66 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/card.hibernate.rsp.notecard.api.json",
+    "title": "card.hibernate Response Application Programming Interface (API) Schema",
+    "description": "Response containing the current hibernation state and settings. Fields that are `false` or `0` are omitted.",
+    "type": "object",
+    "minApiVersion": "11.5.1",
+    "skus": [
+        "CELL",
+        "CELL+WIFI",
+        "SKYLO",
+        "WIFI"
+    ],
+    "properties": {
+        "charging": {
+            "description": "`true` if the current manual hibernation stops when the battery starts charging.",
+            "type": "boolean"
+        },
+        "on": {
+            "description": "`true` if Notecard is hibernating.",
+            "type": "boolean"
+        },
+        "seconds": {
+            "description": "How often Notecard checks the battery voltage for automatic hibernation, in seconds.",
+            "type": "integer"
+        },
+        "status": {
+            "description": "If Notecard didn't hibernate because a condition chosen with `usb` or `charging` was already met, a string that says which one.",
+            "type": "string"
+        },
+        "usb": {
+            "description": "`true` if the current manual hibernation stops when USB power is connected.",
+            "type": "boolean"
+        },
+        "voff": {
+            "description": "The battery voltage below which Notecard hibernates automatically.",
+            "type": "number"
+        },
+        "voltage": {
+            "description": "The current battery voltage.",
+            "type": "number"
+        },
+        "von": {
+            "description": "The battery voltage at or above which Notecard stops hibernating automatically.",
+            "type": "number"
+        }
+    },
+    "unevaluatedProperties": false,
+    "samples": [
+        {
+            "title": "Manual Hibernation",
+            "description": "Response when Notecard is hibernating until USB power is connected.",
+            "json": "{\"on\": true, \"usb\": true, \"voltage\": 3.71}"
+        },
+        {
+            "title": "Automatic Hibernation",
+            "description": "Response when automatic hibernation is configured and Notecard is awake.",
+            "json": "{\"voff\": 3.4, \"von\": 3.7, \"seconds\": 1800, \"voltage\": 3.92}"
+        },
+        {
+            "title": "Condition Already Met",
+            "description": "Response when Notecard didn't hibernate because USB power was already connected.",
+            "json": "{\"status\": \"not hibernating because usb power is present\", \"voltage\": 4.98}"
+        }
+    ]
+}

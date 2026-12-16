@@ -20,6 +20,11 @@
                 "charging",
                 "off"
             ]
+        },
+        "set": {
+            "description": "`true` if Notecard expects `AUX_CHARGING` to be `HIGH` while charging.",
+            "type": "boolean",
+            "minApiVersion": "11.5.1"
         }
     },
     "required": [

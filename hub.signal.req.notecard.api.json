@@ -46,7 +46,7 @@
     "annotations": [
         {
             "title": "warning",
-            "description": "A Notecard must be in [continuous mode](/api-reference/notecard-api/hub-requests/latest/#hub-set) and have its `sync` argument set to `true` to receive signals."
+            "description": "To receive signals, a Notecard must be in [`live` mode](/api-reference/notecard-api/hub-requests/latest/#hub-set), or in `continuous` mode with the deprecated `sync` argument set to `true`. Use `live` mode on firmware v11.5.1 and later. Earlier versions only support `continuous` mode with `sync`."
         },
         {
             "title": "note",

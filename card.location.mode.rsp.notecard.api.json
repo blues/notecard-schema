@@ -27,7 +27,7 @@
             "type": "integer"
         },
         "minutes": {
-            "description": "If ringfence is enabled, the currently configured debounce period, in minutes, for transitions across the ringfence boundary.",
+            "description": "If ringfence is enabled, the minimum number of minutes between the immediate syncs that ringfence crossings trigger. On firmware versions before v11.5.1, the debounce period for ringfence crossings, in minutes.",
             "type": "integer"
         },
         "mode": {

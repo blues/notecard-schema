@@ -57,6 +57,17 @@ def test_valid_additional_property(schema):
     instance = {"mode": "off", "extra": 123}
     jsonschema.validate(instance=instance, schema=schema)
 
+def test_valid_set(schema):
+    """Tests valid set field."""
+    jsonschema.validate(instance={"mode": "charging", "set": True}, schema=schema)
+    jsonschema.validate(instance={"mode": "charging", "set": False}, schema=schema)
+
+def test_set_invalid_type(schema):
+    """Tests invalid type for set."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"mode": "charging", "set": "true"}, schema=schema)
+    assert "'true' is not of type 'boolean'" in str(excinfo.value)
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

@@ -19,6 +19,17 @@
             "description": "Number of seconds since the last sync completion.",
             "type": "integer"
         },
+        "due": {
+            "description": "The estimated number of seconds until the next scheduled sync. Notecard calculates it from the `outbound` and `inbound` intervals set with `hub.set`, so it's only meaningful in `periodic`, `continuous`, and `live` modes. Omitted while a sync is in progress, when a sync is already due, or when neither interval is set.",
+            "skus": [
+                "CELL",
+                "CELL+WIFI",
+                "SKYLO",
+                "WIFI"
+            ],
+            "type": "integer",
+            "minApiVersion": "11.5.1"
+        },
         "err": {
             "description": "If present, a string describing the error that occurred during sync, e.g. `{\"err\":\"sync error {sync-error}\"}`.",
             "type": "string",
@@ -259,8 +270,8 @@
         },
         {
             "title": "Recent Sync with Triangulation",
-            "description": "Response showing recent sync with scan data.",
-            "json": "{\"status\": \"completed {sync-end}\", \"mode\": \"{modem-off}\", \"time\": 1598367163, \"completed\": 45, \"scan\": true}"
+            "description": "Response showing recent sync with scan data, with the next sync due in just under an hour.",
+            "json": "{\"status\": \"completed {sync-end}\", \"mode\": \"{modem-off}\", \"time\": 1598367163, \"completed\": 45, \"scan\": true, \"due\": 3555}"
         }
     ]
 }

@@ -434,6 +434,34 @@ def test_valid_complex_configuration(schema):
     jsonschema.validate(instance=instance, schema=schema)
 
 
+def test_live_mode(schema):
+    """Tests live mode, with and without the other continuous mode arguments."""
+    jsonschema.validate(instance={"req": "hub.set", "mode": "live"}, schema=schema)
+    jsonschema.validate(instance={"req": "hub.set", "mode": "live", "outbound": 30, "inbound": 60, "duration": 240}, schema=schema)
+
+@pytest.mark.parametrize("key", ["req", "cmd"])
+def test_live_mode_rejects_sync_true(schema, key):
+    """Tests that sync can't be true in live mode, which already implies it."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={key: "hub.set", "mode": "live", "sync": True}, schema=schema)
+    assert "False was expected" in str(excinfo.value)
+
+@pytest.mark.parametrize("args", [
+    {"mode": "live", "sync": False},
+    {"mode": "continuous", "sync": True},
+    {"mode": "continuous", "sync": False},
+    {"sync": True},
+])
+def test_valid_sync_with_mode(schema, args):
+    """Tests that the live mode rule doesn't restrict any other use of sync."""
+    jsonschema.validate(instance={"req": "hub.set", **args}, schema=schema)
+
+def test_sync_is_deprecated(schema):
+    """Tests that sync is marked as deprecated in favor of live mode."""
+    sync = schema["properties"]["sync"]
+    assert sync["deprecated"] is True
+    assert "deprecated as of v11.5.1" in sync["description"]
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

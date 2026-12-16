@@ -9,6 +9,11 @@
         "WIFI"
     ],
     "properties": {
+        "alert": {
+            "description": "`true` if Notecard syncs immediately when a journey starts and when it ends.",
+            "type": "boolean",
+            "minApiVersion": "11.5.1"
+        },
         "file": {
             "description": "The tracking Notefile, if provided.",
             "type": "string"

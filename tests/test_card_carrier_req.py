@@ -99,6 +99,17 @@ def test_mode_sub_descriptions_have_description(schema):
         assert "description" in sd, f"Sub-description for '{sd['const']}' is missing 'description'"
         assert len(sd["description"]) > 0, f"Sub-description for '{sd['const']}' has empty description"
 
+def test_valid_set(schema):
+    """Tests valid set field."""
+    jsonschema.validate(instance={"req": "card.carrier", "mode": "charging", "set": True}, schema=schema)
+    jsonschema.validate(instance={"req": "card.carrier", "mode": "charging", "set": False}, schema=schema)
+
+def test_set_invalid_type(schema):
+    """Tests invalid type for set."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"req": "card.carrier", "mode": "charging", "set": "true"}, schema=schema)
+    assert "'true' is not of type 'boolean'" in str(excinfo.value)
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

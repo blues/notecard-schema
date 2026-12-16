@@ -126,6 +126,17 @@ def test_valid_tracking_enabled_response(schema):
     }
     jsonschema.validate(instance=instance, schema=schema)
 
+def test_valid_alert(schema):
+    """Tests valid alert field."""
+    jsonschema.validate(instance={"alert": True}, schema=schema)
+    jsonschema.validate(instance={"alert": False}, schema=schema)
+
+def test_alert_invalid_type(schema):
+    """Tests invalid type for alert."""
+    with pytest.raises(jsonschema.ValidationError) as excinfo:
+        jsonschema.validate(instance={"alert": "true"}, schema=schema)
+    assert "'true' is not of type 'boolean'" in str(excinfo.value)
+
 def test_validate_samples_from_schema(schema, schema_samples):
     """Tests that samples in the schema definition are valid."""
     for sample in schema_samples:

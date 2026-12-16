@@ -89,7 +89,7 @@
             "type": "string"
         },
         "sync": {
-            "description": "Set to `true` to sync immediately. Only applies to **outgoing** Notecard requests, and only guarantees syncing the specified Notefile. Auto-syncing **incoming** Notes from Notehub is set on the Notecard with `{\"req\": \"hub.set\", \"mode\":\"continuous\", \"sync\": true}`.",
+            "description": "Set to `true` to sync immediately. Only applies to **outgoing** Notecard requests, and only guarantees syncing the specified Notefile. Auto-syncing **incoming** Notes from Notehub is set on the Notecard with `{\"req\": \"hub.set\", \"mode\": \"live\"}`, or with `{\"req\": \"hub.set\", \"mode\": \"continuous\", \"sync\": true}` on firmware versions before v11.5.1.",
             "type": "boolean"
         },
         "verify": {

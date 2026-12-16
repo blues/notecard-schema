@@ -1,0 +1,182 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/card.hibernate.req.notecard.api.json",
+    "title": "card.hibernate Request Application Programming Interface (API) Schema",
+    "description": "Puts Notecard into hibernation, a minimum-power state that preserves the battery. While hibernating, Notecard keeps its modem off, doesn't sync, pauses GPS, motion, button, and logging activity, and holds its `ATTN` pin `LOW` so that a host powered through `ATTN` is off too.\n\nYou can use it in one of two ways:\n\n- **Manual**: use `set` to hibernate now, and `reset` to stop. Manual hibernation ends if Notecard restarts.\n- **Automatic**: use `voff` and `von` to hibernate based on battery voltage. Notecard saves these settings, so they survive a restart.\n\nNotecard returns an error if you combine the two. Send the request with no arguments to read the current state.\n\nNotecard adds a Note to [`_power.qo`](/api-reference/system-notefiles/#power-qo) each time it starts or stops hibernating.",
+    "type": "object",
+    "minApiVersion": "11.5.1",
+    "skus": [
+        "CELL",
+        "CELL+WIFI",
+        "SKYLO",
+        "WIFI"
+    ],
+    "properties": {
+        "charging": {
+            "description": "When `set` is `true`, stop hibernating when the battery starts charging. Requires a [`card.carrier`](/api-reference/notecard-api/card-requests/latest/#card-carrier) request with `\"mode\":\"charging\"`. Without it, Notecard can't detect charging.",
+            "type": "boolean"
+        },
+        "reset": {
+            "description": "Set to `true` to stop manual hibernation.",
+            "type": "boolean"
+        },
+        "seconds": {
+            "description": "When using `voff`, how often Notecard checks the battery voltage, in seconds. Notecard wakes for each check, so a shorter interval uses more power. Notecard also checks whenever USB power or charging starts or stops.\n\nSet to `-1` to restore the default value.",
+            "type": "integer",
+            "default": 3600,
+            "minimum": -1
+        },
+        "set": {
+            "description": "Set to `true` to hibernate now. Notecard hibernates until you send `reset`, a condition you chose with `usb` or `charging` is met, or Notecard restarts.\n\nIf a condition you chose is already met, Notecard doesn't hibernate, and the `status` field of the response says why.",
+            "type": "boolean"
+        },
+        "usb": {
+            "description": "When `set` is `true`, stop hibernating when USB power is connected.",
+            "type": "boolean"
+        },
+        "voff": {
+            "description": "The battery voltage below which Notecard hibernates automatically. Requires a `von` that is higher than `voff`.\n\nSet to `-1` to turn off automatic hibernation and clear `von`.",
+            "type": "number"
+        },
+        "von": {
+            "description": "The battery voltage at or above which Notecard stops hibernating automatically. Requires `voff`. A gap between the two values keeps a battery that recovers slightly while Notecard hibernates from waking it too soon.",
+            "type": "number"
+        },
+        "req": {
+            "description": "Request for the Notecard (expects response)",
+            "const": "card.hibernate"
+        },
+        "cmd": {
+            "description": "Command for the Notecard (no response)",
+            "const": "card.hibernate"
+        }
+    },
+    "oneOf": [
+        {
+            "required": [
+                "req"
+            ],
+            "properties": {
+                "req": {
+                    "const": "card.hibernate"
+                }
+            }
+        },
+        {
+            "required": [
+                "cmd"
+            ],
+            "properties": {
+                "cmd": {
+                    "const": "card.hibernate"
+                }
+            }
+        }
+    ],
+    "unevaluatedProperties": false,
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "voff": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                    }
+                },
+                "required": [
+                    "voff"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "reset": {
+                        "const": false
+                    },
+                    "set": {
+                        "const": false
+                    },
+                    "von": {
+                        "exclusiveMinimum": 0
+                    }
+                },
+                "required": [
+                    "von"
+                ]
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "von": {
+                        "type": "number",
+                        "not": {
+                            "const": 0
+                        }
+                    }
+                },
+                "required": [
+                    "von"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "voff": {
+                        "not": {
+                            "const": 0
+                        }
+                    }
+                },
+                "required": [
+                    "voff"
+                ]
+            }
+        }
+    ],
+    "annotations": [
+        {
+            "title": "warning",
+            "description": "Be careful using this request if your project uses the `ATTN` pin to power its host. The host is off while Notecard hibernates, so it can't send `\"reset\":true` to end manual hibernation. Use `usb` or `charging` with `set` so that Notecard can stop hibernating on its own. Otherwise, manual hibernation lasts until Notecard restarts."
+        },
+        {
+            "title": "note",
+            "description": "Automatic hibernation uses the battery voltage at the time of each check, not the average voltage that `card.voltage` returns. To ignore brief changes, Notecard takes three readings over five seconds before it starts or stops hibernating, so a request that sets `voff` and `von` can take about five seconds to respond."
+        }
+    ],
+    "samples": [
+        {
+            "title": "Read Hibernation State",
+            "description": "Check whether Notecard is hibernating, and read the current settings.",
+            "json": "{\"req\": \"card.hibernate\"}"
+        },
+        {
+            "title": "Hibernate Until USB Power",
+            "description": "Hibernate now, and stop when USB power is connected.",
+            "json": "{\"req\": \"card.hibernate\", \"set\": true, \"usb\": true}"
+        },
+        {
+            "title": "Stop Hibernating",
+            "description": "Stop manual hibernation.",
+            "json": "{\"req\": \"card.hibernate\", \"reset\": true}"
+        },
+        {
+            "title": "Hibernate on Low Battery",
+            "description": "Hibernate when the battery falls below 3.4 volts and stop when it reaches 3.7 volts, checking every 30 minutes.",
+            "json": "{\"req\": \"card.hibernate\", \"voff\": 3.4, \"von\": 3.7, \"seconds\": 1800}"
+        },
+        {
+            "title": "Turn Off Automatic Hibernation",
+            "description": "Turn off automatic hibernation and restore the default check interval.",
+            "json": "{\"req\": \"card.hibernate\", \"voff\": -1, \"seconds\": -1}"
+        }
+    ],
+    "links": [
+        {
+            "title": "The `_power.qo` Notefile",
+            "url": "https://dev.blues.io/api-reference/system-notefiles/#power-qo"
+        },
+        {
+            "title": "Low-Power Firmware Design",
+            "url": "https://dev.blues.io/notecard/notecard-walkthrough/low-power-firmware-design/"
+        }
+    ]
+}

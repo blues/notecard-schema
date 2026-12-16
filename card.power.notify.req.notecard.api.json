@@ -1,0 +1,114 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://raw.githubusercontent.com/blues/notecard-schema/master/card.power.notify.req.notecard.api.json",
+    "title": "card.power.notify Request Application Programming Interface (API) Schema",
+    "description": "Adds a Note to [`_power.qo`](/api-reference/system-notefiles/#power-qo) when a power source turns on or off, such as when someone unplugs a device.\n\nSend the request with no arguments to read the current settings and which power sources Notecard has confirmed are on.",
+    "type": "object",
+    "minApiVersion": "11.5.1",
+    "skus": [
+        "CELL",
+        "CELL+WIFI",
+        "SKYLO",
+        "WIFI"
+    ],
+    "properties": {
+        "mode": {
+            "description": "The power sources to monitor, as a comma-separated list of one or more of the values below (e.g. `\"usb,charging\"`). Each request with a `mode` replaces the previous list.",
+            "type": "string",
+            "pattern": "^(?:off|-|(?:usb|charging)(?:,(?:usb|charging))*)$",
+            "sub-descriptions": [
+                {
+                    "const": "usb",
+                    "description": "Monitor USB power."
+                },
+                {
+                    "const": "charging",
+                    "description": "Monitor whether the battery is charging. Requires a [`card.carrier`](/api-reference/notecard-api/card-requests/latest/#card-carrier) request with `\"mode\":\"charging\"`.\n\nWhile this is set, Notecard also treats a charging battery as external power for the [GPS penalty box](/support/understanding-notecard-penalty-boxes/#inability-to-acquire-gps-satellite-fix)."
+                },
+                {
+                    "const": "off",
+                    "description": "Stop monitoring all power sources. This is the default value."
+                },
+                {
+                    "const": "-",
+                    "description": "Resets the mode to the default value (`off`)."
+                }
+            ]
+        },
+        "seconds": {
+            "description": "How long a power source must stay on or off, in seconds, before Notecard adds a Note. This keeps a loose connector or a charger that cycles on and off from adding many Notes. Whatever value you set, a power source must also have been in its previous state for at least two minutes.\n\nSet to `-1` to restore the default value.",
+            "type": "integer",
+            "default": 60,
+            "minimum": -1
+        },
+        "sync": {
+            "description": "Set to `true` to sync immediately when Notecard adds a Note for a power source that turned on or off. Notecard only reads `sync` when the request also has a `mode`, and a request with a `mode` but no `sync` turns immediate syncing off.",
+            "type": "boolean"
+        },
+        "req": {
+            "description": "Request for the Notecard (expects response)",
+            "const": "card.power.notify"
+        },
+        "cmd": {
+            "description": "Command for the Notecard (no response)",
+            "const": "card.power.notify"
+        }
+    },
+    "oneOf": [
+        {
+            "required": [
+                "req"
+            ],
+            "properties": {
+                "req": {
+                    "const": "card.power.notify"
+                }
+            }
+        },
+        {
+            "required": [
+                "cmd"
+            ],
+            "properties": {
+                "cmd": {
+                    "const": "card.power.notify"
+                }
+            }
+        }
+    ],
+    "unevaluatedProperties": false,
+    "annotations": [
+        {
+            "title": "note",
+            "description": "After Notecard restarts, it adds a Note with the first state it detects for each monitored power source. The `from-state` of that Note is `unknown`, and it doesn't trigger an immediate sync."
+        }
+    ],
+    "samples": [
+        {
+            "title": "Monitor USB Power",
+            "description": "Add a Note when USB power is connected or disconnected, and sync it immediately.",
+            "json": "{\"req\": \"card.power.notify\", \"mode\": \"usb\", \"sync\": true}"
+        },
+        {
+            "title": "Monitor USB Power and Charging",
+            "description": "Monitor both power sources, and wait for a change to last five minutes before adding a Note.",
+            "json": "{\"req\": \"card.power.notify\", \"mode\": \"usb,charging\", \"seconds\": 300}"
+        },
+        {
+            "title": "Read Current Settings",
+            "description": "Read the current settings and which power sources Notecard has confirmed are on.",
+            "json": "{\"req\": \"card.power.notify\"}"
+        },
+        {
+            "title": "Reset All Arguments",
+            "description": "Reset all arguments to their default values.",
+            "json": "{\"req\": \"card.power.notify\", \"mode\": \"-\", \"seconds\": -1}"
+        }
+    ],
+    "links": [
+        {
+            "title": "The `_power.qo` Notefile",
+            "url": "https://dev.blues.io/api-reference/system-notefiles/#power-qo"
+        }
+    ]
+}

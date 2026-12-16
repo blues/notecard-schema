@@ -37,6 +37,7 @@
             "enum": [
                 "periodic",
                 "continuous",
+                "live",
                 "minimum",
                 "off",
                 "dfu"
@@ -49,6 +50,17 @@
                 {
                     "const": "continuous",
                     "description": "Enables an always-on network connection, for high power devices. Outbound data still syncs periodically, unless specified in a Note or File request."
+                },
+                {
+                    "const": "live",
+                    "description": "The same as `continuous` mode, except that Notecard also syncs as soon as it detects a change to an inbound Notefile or an environment variable on Notehub. Anything documented for `continuous` mode also applies to `live` mode.\n\nImmediate inbound syncing is not supported when a Notecard is in NTN mode.",
+                    "skus": [
+                        "CELL",
+                        "CELL+WIFI",
+                        "SKYLO",
+                        "WIFI"
+                    ],
+                    "minApiVersion": "11.5.1"
                 },
                 {
                     "const": "minimum",
@@ -77,7 +89,7 @@
             "type": "string"
         },
         "sync": {
-            "description": "`true` if the device is in `continuous` mode and set to sync every time a change is detected, as set with the `sync` argument of `hub.set`.",
+            "description": "`true` if the device is in `continuous` mode and set to sync every time a change is detected, as set with the deprecated `sync` argument of `hub.set`. Omitted in `live` mode, which always syncs this way.",
             "type": "boolean"
         },
         "umin": {
