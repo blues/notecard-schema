@@ -12,7 +12,7 @@
     ],
     "properties": {
         "alert": {
-            "description": "When `start` is `true`, set to `true` to perform an immediate sync to Notehub when a [journey](/api-reference/glossary/#journey) starts and when it ends. A journey starts once GPS confirms that the device moved. Unlike `sync`, this doesn't sync each tracking Note that is added during the journey.",
+            "description": "When `start` is `true`, set to `true` to perform an immediate sync to Notehub when a [journey](/api-reference/glossary/#journey) starts and when it ends. A journey starts once GPS confirms that the device moved. Unlike `sync`, this doesn't trigger an immediate sync for each tracking Note added while the journey is in progress. Those Notes wait for the next sync, such as the one when the journey ends.",
             "type": "boolean",
             "minApiVersion": "11.5.1"
         },

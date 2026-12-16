@@ -135,7 +135,7 @@
     "annotations": [
         {
             "title": "warning",
-            "description": "A host that is powered through `ATTN` is off while Notecard hibernates, so it can't send `\"reset\":true`. Use `usb` or `charging` with `set` in that case. Otherwise, hibernation lasts until Notecard restarts."
+            "description": "Be careful using this request if your project uses the `ATTN` pin to power its host. The host is off while Notecard hibernates, so it can't send `\"reset\":true` to end manual hibernation. Use `usb` or `charging` with `set` so that Notecard can stop hibernating on its own. Otherwise, manual hibernation lasts until Notecard restarts."
         },
         {
             "title": "note",

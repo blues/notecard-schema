@@ -53,7 +53,7 @@
                 },
                 {
                     "const": "live",
-                    "description": "The same as `continuous` mode, except that Notecard also syncs as soon as it detects an inbound Notefile change on Notehub. Anything documented for `continuous` mode also applies to `live` mode.\n\nImmediate inbound syncing is not supported when a Notecard is in NTN mode.",
+                    "description": "The same as `continuous` mode, except that Notecard also syncs as soon as it detects a change to an inbound Notefile or an environment variable on Notehub. Anything documented for `continuous` mode also applies to `live` mode.\n\nImmediate inbound syncing is not supported when a Notecard is in NTN mode.",
                     "skus": [
                         "CELL",
                         "CELL+WIFI",
