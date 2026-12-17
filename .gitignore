@@ -1,7 +1,5 @@
 .pytest_cache
 __pycache__
-docs
-site
 .DS_Store
 .claude/settings.local.json
 .python-version

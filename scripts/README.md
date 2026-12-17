@@ -1,7 +1,7 @@
 # Notecard Schema Scripts
 
 This directory contains utility scripts for working with the Notecard JSON schemas.
-These scripts help with schema creation, documentation generation, and publishing workflows.
+These scripts help with schema creation, maintenance, and releases.
 
 ## Scripts Overview
 
@@ -41,18 +41,47 @@ python3 scripts/create_api.py hub.sync
 
 ---
 
-### 2. `generate_docs.py` - Documentation Generation Utilities
+### 2. `fix_schema_property_order.py` - Sort Schema Properties
 
-Contains utility functions for processing schema data and generating API reference documentation content.
+Sorts a schema's top-level `properties` alphabetically, with `req` and `cmd`
+last. Run it after adding or reordering properties by hand: the pre-commit JSON
+formatter keeps keys in the order it finds them, so it won't sort them for you.
 
 **Usage:**
-This is primarily a utility module imported by other scripts, but can be used directly for custom documentation workflows.
 
-**Key Functions:**
+```bash
+python3 scripts/fix_schema_property_order.py <schema_filename>
+python3 scripts/fix_schema_property_order.py --all [--dry-run]
+```
 
-- `load_schema()` - Load and parse JSON schemas
-- `inject_absolute_urls()` - Convert relative links to absolute URLs
-- Schema processing and formatting utilities
+**Examples:**
+
+```bash
+# Sort one schema (the filename is relative to the repository root)
+python3 scripts/fix_schema_property_order.py card.attn.rsp.notecard.api.json
+
+# Preview the changes to every schema, then apply them
+python3 scripts/fix_schema_property_order.py --all --dry-run
+python3 scripts/fix_schema_property_order.py --all
+```
+
+---
+
+### 3. `stamp_release_version.py` - Stamp the Release Version
+
+Adds a top-level `version` to `notecard.api.json`, directly above `apiVersion`.
+The committed file has no `version`: the release workflow runs this on the copy
+it uploads as a release asset, and `test-release-schema.sh` runs it on a test
+copy. You shouldn't need to run it yourself.
+
+**Usage:**
+
+```bash
+python3 scripts/stamp_release_version.py <version> [path]
+```
+
+`version` must be in `X.Y.Z` form, and `path` defaults to `notecard.api.json`.
+It edits the file in place and fails if the file already has a `version`.
 
 ---
 
@@ -87,12 +116,13 @@ workflow adds `version` to the uploaded asset with `stamp_release_version.py`.
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.13, as pinned in the `Pipfile`
 - `pipenv` for dependency management
 
 ## Dependencies
 
-The scripts use standard Python libraries and project-specific modules. Install project dependencies with:
+The scripts use only the Python standard library. Install the project's dev
+dependencies, which the tests and pre-commit hooks need, with:
 
 ```bash
 pipenv install --dev
@@ -100,36 +130,17 @@ pipenv install --dev
 
 ## Automation
 
-update-docs.yml`) that automatically updates the blues.dev documentation site when:
-
-- **Tagged Release**: A new release is published on the notecard-schema repository
-- **Manual Trigger**: The workflow is manually dispatched via GitHub Actions
-
-**Features:**
-- Automatically clones the blues.dev repository
-- Generates updated MDX documentation from schemas
-- Creates a new branch and commits changes
-- Opens a pull request with detailed change information
-- Handles both release and manual trigger scenarios
-
-**Required Secrets:**
-- `BLUES_DEV_TOKEN`: GitHub token with write access to the blues/blues.dev repository
-
-**Manual Trigger Options:**
-- `branch`: Target branch in blues.dev repository (default: main)
-- `pr_title`: Custom title for the pull request
-
-**Workflow Steps:**
-1. Checkout notecard-schema repository
-2. Set up Python environment and dependencies
-3. Determine version and branch information
-4. Clone blues.dev repository
-5. Create new branch for documentation updates
-6. Generate and apply documentation changes using `update_docs.py`
-7. Push changes and create pull request
+None of these scripts publish documentation. When a release is published, or
+on manual dispatch, `.github/workflows/update-hook.yml` starts a workflow in
+each repository that consumes these schemas. One of them is blues.dev, which
+builds the [Notecard API Reference](https://dev.blues.io/api-reference/notecard-api/).
+Each consumer regenerates its own docs or code and opens its own pull request.
+See the [workflows README](../.github/workflows/README.md#update-hookyml--downstream-notification)
+for setup and troubleshooting.
 
 ## Notes
 
-- All scripts support `--help` for detailed usage information
+- `create_api.py` and `fix_schema_property_order.py` support `--help`;
+  `stamp_release_version.py` prints its usage when run without arguments
 - Test schemas thoroughly after creation or modification
 - Follow the repository's schema conventions and validation requirements
