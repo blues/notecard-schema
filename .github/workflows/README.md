@@ -5,18 +5,6 @@
 Runs the pre-commit hooks and `pytest` on pushes to `master` and on pull
 requests targeting `master`. All schemas must pass before merge.
 
-## `publish-docs.yml` — Schema reference site
-
-Runs `scripts/generate_docs.py` and `mkdocs build`, then deploys the resulting
-static site to GitHub Pages. This site is aimed at LLM agents; the
-human-facing API reference is built elsewhere (see `update-hook.yml` below).
-
-Triggers:
-
-- a successful CI run on `master`
-- a push to `master` touching any `.json` file or `scripts/generate_docs.py`
-- manual dispatch
-
 ## `release-schema.yml` — Release asset
 
 On a published release, adds the release version as a top-level `version`
